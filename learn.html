@@ -101,6 +101,22 @@
   .best{font-size:13px;color:var(--ink-3);margin-top:6px}
 
   .todo{margin-top:28px;padding:18px 20px;border-radius:14px;border:1px dashed #fdba74;background:#fffaf5;color:var(--steel-2);font-size:14px}
+  .goal{margin-top:26px;max-width:640px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14.5px;color:#e2e8f0}
+  .goal b{color:#fdba74}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+  .flow div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .flow small{display:block;font-size:12px;font-weight:800;color:var(--accent-2)}
+  .flow b{display:block;font-size:15px;margin:2px 0 4px}
+  .flow span{font-size:13px;color:var(--ink-2)}
+  .prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+  .prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .prompt-head b{font-size:16px}.prompt-head small{display:block;color:var(--ink-3);font-size:13px;font-weight:600}
+  .prompt pre{margin:0;padding:16px 20px;background:#0f172a;color:#e2e8f0;font-family:Consolas,"Malgun Gothic",monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+  .copy{flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .copy:active{transform:scale(.95)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .18s;z-index:100}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:720px){.flow{grid-template-columns:1fr 1fr}}
   footer{padding:32px 0;text-align:center;color:var(--ink-3);font-size:13px}
   @media (max-width:640px){.l-body{padding:0 18px 20px}.qcard{padding:20px}.tabs button{padding:7px 10px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -113,6 +129,7 @@
     <a href="index.html#learn" class="back">← 포트폴리오</a>
     <div class="tabs" role="tablist">
       <button class="on" data-tab="notes" role="tab">📘 핵심 정리</button>
+      <button data-tab="prompts" role="tab">💬 프롬프트</button>
       <button data-tab="quiz" role="tab">✏️ 퀴즈</button>
     </div>
   </div>
@@ -122,8 +139,9 @@
   <div class="wrap">
     <span class="eyebrow">2026.12 교육 복습</span>
     <h1>클로드 AI 에이전트 기반<br><em>업무 자동화 심화</em> 배움 노트</h1>
-    <p>이번 교육에서 직접 만들면서 배운 것을 10개 주제로 정리했습니다. 하나씩 읽고 "복습 완료"를 누른 뒤, 퀴즈로 확인해 보세요.</p>
-    <div class="progress"><div class="bar"><div class="fill" id="pfill"></div></div><small id="ptext">복습 0 / 10</small></div>
+    <p>교육 패들렛의 강의 자료·프롬프트와 직접 만든 결과물을 바탕으로 배운 것을 12개 주제로 정리했습니다. 읽고 "복습 완료"를 누른 뒤, 퀴즈로 확인해 보세요.</p>
+    <div class="goal">🎯 <b>교육 첫날 적은 목표</b> — "비정형화된 내용을 종합·정리해서 자동으로 이력·통계 관리해 주는 정비 SW"<br>→ 이틀 뒤 <b>정비내용 취합 에이전트</b>(3그룹 정비내역 취합·점검 → 사람 결정 → 장부·보고서)로 만들었습니다.</div>
+    <div class="progress"><div class="bar"><div class="fill" id="pfill"></div></div><small id="ptext">복습 0 / 12</small></div>
   </div>
 </header>
 
@@ -132,10 +150,26 @@
   <!-- 핵심 정리 -->
   <section class="panel on" id="notes">
     <div class="sec-label">Notes</div>
-    <h2>핵심 정리 10가지</h2>
+    <h2>교육의 흐름</h2>
+    <p class="lead">모든 프로젝트를 같은 순서로 진행했습니다. 이 순서 자체가 가장 큰 배움입니다.</p>
+    <div class="flow">
+      <div><small>STEP 1</small><b>문서 먼저</b><span>prd·plan·status·CLAUDE.md, 코드는 아직</span></div>
+      <div><small>STEP 2</small><b>한 단계씩 구현</b><span>단계마다 직접 확인 → 보고 → 멈춤</span></div>
+      <div><small>STEP 3</small><b>검산·시험</b><span>정답 대조, '실행된다'≠'맞다'</span></div>
+      <div><small>STEP 4</small><b>공개·공유</b><span>GitHub · Pages · Vercel · exe</span></div>
+    </div>
+    <h2>핵심 정리 12가지</h2>
     <p class="lead">제목을 누르면 펼쳐집니다. 주황색 상자는 <b>내가 실제로 해 본 사례</b>입니다.</p>
     <div id="lessons"></div>
-    <div class="todo">📌 교육 패들렛(<a href="https://padlet.com/jiminx/ai-s026cetas24k3my1e685" target="_blank" rel="noopener" style="text-decoration:underline">클로드 AI 에이전트 기반 업무 자동화 심화</a>)의 강의 자료를 함께 보며 복습하세요.</div>
+    <div class="todo">📌 출처: 교육 패들렛(<a href="https://padlet.com/jiminx/ai-s026cetas24k3my1e685" target="_blank" rel="noopener" style="text-decoration:underline">클로드 AI 에이전트 기반 업무 자동화 심화</a>)의 강의 자료·참고 프롬프트와 내 프로젝트. 패들렛의 강의 슬라이드(이미지)도 함께 보며 복습하세요.<br>💡 복습법(패들렛): VSCode + Claude Code 설치 → 폴더 열기 → GitHub 저장소 링크를 클로드에게 주고 코드 가져오기 → 그 프로젝트의 프롬프트를 다시 붙여 넣어 따라 하기.</div>
+  </section>
+
+  <!-- 프롬프트 -->
+  <section class="panel" id="prompts">
+    <div class="sec-label">Prompts</div>
+    <h2>다시 쓰는 프롬프트 모음</h2>
+    <p class="lead">교육에서 쓴 프롬프트의 뼈대입니다. [ ] 부분만 내 업무에 맞게 바꿔서 붙여 넣으세요.</p>
+    <div id="plist"></div>
   </section>
 
   <!-- 퀴즈 -->
@@ -148,76 +182,106 @@
 </main>
 
 <footer>© <span id="year"></span> 장영재 · 배움 노트</footer>
+<div class="toast" id="toast"></div>
 
 <script>
 const LESSONS = [
-  { t:"문서 먼저, 코드는 나중에", s:"prd → plan → status",
-    b:`<p>AI에게 바로 "만들어 줘"라고 하기보다, 무엇을 왜 만드는지 문서로 먼저 맞춥니다.</p>
-    <h4>세 가지 문서</h4><ul>
-    <li><code>prd.md</code> — 요구사항: 누가, 무엇을, 완료 기준은?</li>
-    <li><code>plan.md</code> — 단계별 계획과 각 단계의 ✅ 완료 기준</li>
-    <li><code>status.md</code> — 지금 어디까지 했는지, 정한 것, 남은 확인 사항</li></ul>
-    <h4>순서</h4><ul><li>plan을 사람이 <b>확인한 뒤에</b> 구현 시작</li><li>단계가 끝날 때마다 status 갱신 → 다음 세션이 이어서 작업 가능</li></ul>`,
-    m:"개인정보 가림 도구는 0~7단계로 나눠 단계마다 확인받고 진행했고, 진행 일지를 status.html로도 만들었다." },
-  { t:"CLAUDE.md = 프로젝트의 규칙서", s:"매 세션 자동으로 읽히는 약속",
-    b:`<p>폴더에 <code>CLAUDE.md</code>를 두면 Claude가 작업할 때마다 먼저 읽습니다. 사람이 매번 말하지 않아도 지켜야 할 규칙을 적어 둡니다.</p>
-    <h4>잘 쓴 규칙의 예</h4><ul><li>"원본 폴더는 읽기만 한다"처럼 <b>구체적·검증 가능</b>하게</li><li>절대 규칙 / 결정 규칙 / 자료 위치를 나눠서</li><li>모르면 지어내지 말고 "확인 필요"로 질문</li></ul>`,
-    m:"정비내용 취합 에이전트의 CLAUDE.md에 '에이전트 ①은 점검만 하고 멈춘다', '메일은 초안만'을 절대 규칙으로 넣었다." },
-  { t:"가상 데이터와 정답지 분리", s:"믿을 수 있는 시험을 위해",
-    b:`<ul><li>개발·시험은 <b>가상 데이터만</b> — 실제 개인정보·업무자료는 쓰지 않는다</li>
-    <li>정답지는 <b>프로젝트 폴더 밖</b>에 두거나, 프로그램이 읽지 못하게 막는다</li>
-    <li>정답을 보고 맞춘 결과는 시험이 아니다 → 시험 코드만 정답을 읽는다</li></ul>`,
-    m:"Workhistory는 정답지를 Desktop/Workhistory_정답지/에 두고, 가림 도구는 src/가 정답/ 폴더 경로조차 갖지 않게 했다." },
-  { t:"스킬(Skill) — 반복 업무를 명령 하나로", s:"/점검 · /주간보고 · /현황",
-    b:`<p><code>.claude/skills/이름/SKILL.md</code>에 절차를 적어 두면 <code>/이름</code>으로 언제든 같은 순서로 실행됩니다.</p>
-    <ul><li>매일·매주 반복되는 업무 흐름에 적합</li><li>입력·출력 위치, 멈출 지점, 결과 형식을 적어 둔다</li></ul>`,
-    m:"정비 에이전트에 /점검 /결정반영 /주간 /주간보고 /현황 5개 스킬을 만들었다." },
-  { t:"서브에이전트 — 역할을 나눈 전문가", s:".claude/agents/*.md",
-    b:`<p>하나의 AI에게 다 맡기지 않고 <b>역할별 에이전트</b>를 둡니다. 각자 쓸 수 있는 도구와 할 일이 정해져 있습니다.</p>
-    <ul><li>예: 점검 담당(maint-checker) ↔ 보고 담당(maint-reporter)</li><li>역할이 좁을수록 실수가 줄고 결과를 검토하기 쉽다</li></ul>`,
-    m:"에이전트 ①(점검) → 사람 결정 → 에이전트 ②(장부 반영·보고) 구조로 만들었다." },
-  { t:"사람이 결정하는 지점 (Human-in-the-loop)", s:"AI는 제안, 확정은 사람",
-    b:`<ul><li>상태 확정·이슈 선정처럼 <b>책임이 따르는 결정</b>은 AI가 하지 않고 번호 매긴 질문을 내고 멈춘다</li>
-    <li>사람이 말하지 않은 것은 기본값(예: <code>미확인</code>)으로 둔다</li><li>메일·외부 발송은 초안까지만</li></ul>`,
-    m:"엑셀의 조치결과는 '제안'일 뿐이고, 점검완료는 사람이 확정한 것만 장부에 반영되게 했다." },
-  { t:"권한 설정 (settings.json)", s:"allow / deny로 안전장치",
-    b:`<p><code>.claude/settings.json</code>의 <code>permissions</code>로 AI가 할 수 있는 일을 제한합니다.</p>
-    <ul><li><code>allow</code>: 자주 쓰는 안전한 명령(도구 스크립트 실행 등)</li><li><code>deny</code>: 원본·장부 직접 수정, 정답지 읽기 금지</li>
-    <li>장부는 <b>도구 함수 하나로만</b> 고치게 해서 변경 이력이 반드시 남게</li></ul>`,
-    m:"Workhistory에서 입력/·기준/·장부/ 쓰기와 정답지 읽기를 deny로 막았다." },
-  { t:"규칙은 코드 밖 설정 파일로", s:"고칠 때 다시 만들 필요 없게",
-    b:`<ul><li>자주 바뀌는 기준(정규식, 판정 기준)은 JSON 같은 설정 파일로 뺀다</li>
-    <li>현장 담당자가 메모장으로 고쳐도 바로 적용</li><li>설정이 깨져도 프로그램이 꺼지지 않고 <b>한국어로 위치를 알려 주게</b></li></ul>`,
-    m:"가림 도구의 규칙을 exe 옆 규칙/가림규칙.json에 두었고, 계좌번호 규칙이 주문번호를 잘못 잡는 문제를 JSON 수정만으로 고쳤다." },
-  { t:"검증 — '된 것 같다'가 아니라 '확인했다'", s:"자동 시험 · 검산 · 화면 확인",
-    b:`<ul><li>자동 시험(pytest 등)을 만들고 빌드 전에 먼저 돌린다</li><li>정답지와 대조, 숫자는 별도 검산 스크립트로</li>
-    <li>화면은 스크린샷으로 직접 확인</li><li>오탐·누락 사례를 찾아 기록하고 규칙을 좁힌다</li></ul>`,
-    m:"대시보드 24일×19항목 검산 일치, 예산관리 자동시험 95건, 정비 에이전트 통합시험 139건을 통과시켰다." },
-  { t:"공유와 배포 — 동료가 쓸 수 있게", s:"GitHub · Pages · Vercel · exe",
-    b:`<ul><li>정적 페이지 → <b>GitHub Pages</b> / 서버가 필요한 웹앱 → <b>Vercel</b> / 구글 시트 → <b>Apps Script</b></li>
-    <li>설치형 도구 → PyInstaller로 exe 만들고 <b>GitHub Release</b>에 zip으로</li>
-    <li>API 키·비밀번호는 저장소에 올리지 않는다 (화면 입력·환경변수)</li>
-    <li>공용 PC에서는 커밋 작성자(git user)가 내 계정인지 확인</li><li>venv로 프로젝트마다 환경을 분리, 한글 경로는 인코딩(CP949·UTF-8) 주의</li></ul>`,
-    m:"이틀 동안 만든 7개 결과물을 모두 링크로 공개하고, 이 포트폴리오에 모았다." },
+  { t:"시작 프롬프트 — 코드 전에 문서 4종", s:"prd · plan · status · CLAUDE.md",
+    b:`<p>모든 실습은 <b>"코드는 아직 만들지 말고 prd.md, plan.md, status.md, CLAUDE.md부터 만들어줘"</b>로 시작했습니다.</p>
+    <h4>요청을 칸으로 나눠 쓰기</h4><ul><li><code>[무엇]</code> 만들 것 한 줄 · <code>[입력]</code> 파일·시트 이름 · <code>[실행]</code> 명령</li>
+    <li><code>[화면]</code> 보여 줄 카드·표·그래프 · <code>[이상값]</code> 처리 방법 · <code>[제약]</code> 서버·CDN·API 키 사용 여부</li>
+    <li>plan.md 단계까지 정해 주고, "먼저 데이터의 파일·시트·열을 표로 보여주고 그걸 근거로 문서를 써줘"</li></ul>`,
+    m:"대시보드·예산관리·회의록·가림도구 모두 이 방식으로 시작했고, 가림 도구는 7단계 plan을 확인받은 뒤에 코드를 만들었다." },
+  { t:"구현 프롬프트 — 한 단계씩, 확인받고 다음", s:"멈추는 지점을 정해 준다",
+    b:`<ul><li>"plan.md 1단계부터 순서대로. 단계가 끝날 때마다 실행 결과를 보여주고 plan을 ☑, status.md를 갱신"</li>
+    <li>"한 단계를 만들면 plan에 적은 방법으로 <b>직접 확인</b>하고 status.md에 적은 다음 <b>멈춰서 보고</b>해. 내가 '다음'이라고 하면 다음 단계로"</li>
+    <li>키 입력·로그인처럼 <b>내가 해야 하는 일</b>은 무엇을 어디서 할지 알려주고 기다리게</li></ul>`,
+    m:"status.md 덕분에 세션이 바뀌어도 어디까지 했는지 바로 이어서 작업할 수 있었다." },
+  { t:"CLAUDE.md · AGENTS.md — 규칙서", s:"매번 말하지 않아도 지키는 약속",
+    b:`<ul><li><code>CLAUDE.md</code>는 Claude가 작업마다 먼저 읽는 규칙 파일</li>
+    <li>여러 AI 도구가 함께 쓰도록 규칙을 <code>AGENTS.md</code>에 쓰고, CLAUDE.md에는 <code>@AGENTS.md</code> 한 줄만 두는 방법도 배웠다</li>
+    <li>공통 규칙: prd·plan·status 먼저 읽기 / 구현 전 plan 확인 / 단계 끝나면 status 갱신 / 가상 데이터만 / 비밀값을 파일에 쓰지 않기 / 모르면 묻기</li></ul>`,
+    m:"정비 에이전트 CLAUDE.md에 '에이전트 ①은 점검만 하고 멈춘다', '메일은 초안만'을 절대 규칙으로 넣었다." },
+  { t:"가상 데이터 · 정답지 분리 · 데이터 누수", s:"믿을 수 있는 시험을 위해",
+    b:`<ul><li>공개 저장소에는 <b>가상 데이터로 만든 결과만</b>. 원본 데이터 폴더는 <code>.gitignore</code></li>
+    <li>정답지는 시험 코드만 읽는다 (프로그램은 경로조차 모르게)</li>
+    <li>비전모델 실습: 같은 부품 그룹이 학습·검증·시험에 <b>겹치지 않게</b> 분리, 임계값은 검증 데이터로만, 시험 데이터는 학습·튜닝에 쓰지 않기, 전처리(Scaler)는 학습 데이터에만 fit</li></ul>`,
+    m:"가림 도구는 src/가 정답/ 폴더를 읽지 않게 했고, 정비 에이전트는 정답지를 프로젝트 폴더 밖에 두었다." },
+  { t:"지어내지 않기 — '확인 필요'", s:"모르는 건 모른다고",
+    b:`<ul><li>메모에 없는 내용·정해지지 않은 담당·기한은 <b>'확인 필요'</b>로</li>
+    <li>수치는 <b>파이썬 계산값만</b> — AI가 숫자를 추정하지 않게</li>
+    <li>이상값(달성률 150% 초과, 빈칸, 중복 로트)은 <b>숨기지도 고치지도 말고</b> '데이터 확인 필요'로 눈에 띄게</li>
+    <li>읽지 못한 값·세금·업무 목적을 추측해 채우지 않기 (영수증 앱)</li></ul>`,
+    m:"회의록 변환기는 담당·기한이 메모에 없으면 '확인 필요'로 나오게 만들었다." },
+  { t:"'실행된다' ≠ '맞다'", s:"검산 · 미확인 기록",
+    b:`<ul><li>실제로 실행·확인하지 않은 것(API, 카메라, 배포)은 status에 <b>"미확인"</b>으로</li>
+    <li>검산 프롬프트: "이 숫자가 어떻게 나왔는지 <b>원본 행을 표로</b> 보여주고 계산 과정을 풀어줘"</li>
+    <li>모델 점수를 정확도나 '실제 불량 확률'이라고 표시하지 않기. OCR 점수도 정답 확률이 아님</li>
+    <li>미검(불량을 놓침)과 과검(정상을 불량으로)을 구분해 평가</li></ul>`,
+    m:"대시보드 24일×19항목 검산 일치, 예산관리 자동시험 95건, 정비 에이전트 통합시험 139건, 가림 도구 정답 대조 시험을 통과시켰다." },
+  { t:"API 키와 외부 전송", s:"키는 남기지 않는다",
+    b:`<ul><li>사용자가 <b>화면에서</b> 자기 키를 입력·삭제. 채팅창에 키를 붙여 넣지 않는다</li>
+    <li>키는 그 요청 한 번(또는 메모리)에만 — 파일·로그·쿠키·URL·브라우저 저장소·오류 문구·커밋 어디에도 남기지 않기</li>
+    <li>원본 사진 등을 외부 AI로 보내기 전에 <b>외부 전송 동의</b>. 전화번호·주민번호 형태가 보이면 보내지 않고 알림</li>
+    <li>회사 자료는 외부 클라우드·외부 AI API가 아니라 <b>회사 서버와 회사 승인 도구</b>로</li></ul>`,
+    m:"회의록 변환기는 키를 요청 한 번에만 쓰고, 개인정보 가림 도구는 아예 인터넷·AI 없이 동작하게 만들었다." },
+  { t:"AI 결과는 형식을 강제하고, 사람이 고른다", s:"JSON 스키마 · 연습 모드",
+    b:`<ul><li>AI 응답은 <b>JSON 스키마</b>로 강제하고, 맞지 않으면 실패로 처리</li>
+    <li>키가 없을 때의 '연습 초안'을 AI 결과처럼 내보내지 않기 — 둘을 화면에 구분 표시</li>
+    <li>원래 값과 AI 수정 제안을 <b>나란히</b> 보여 주고, 사용자가 선택한 제안만 반영</li>
+    <li>실패하면 사유를 보여 주고 기존 결과는 유지, 재시도 제공</li></ul>`,
+    m:"회의록 변환기에 '연습 모드'(AI 없이 예시 결과)를 넣어 키 없이도 화면을 시험할 수 있게 했다." },
+  { t:"사람이 결정한다 + 스킬 · 서브에이전트", s:"AI는 제안, 확정은 사람",
+    b:`<ul><li>책임이 따르는 결정(상태 확정·비용 구분·이슈 선정)은 AI가 <b>제안만</b>, 사람이 확정</li>
+    <li>값을 수정하면 '검토 완료'를 해제 → 다시 사람이 확인</li>
+    <li><code>.claude/skills</code>: 반복 업무를 <code>/명령</code> 하나로 / <code>.claude/agents</code>: 역할별 에이전트 (경비정산 에이전트 실습)</li></ul>`,
+    m:"정비 에이전트: ①점검(번호 매긴 질문을 내고 멈춤) → 사람 결정 → ②장부 반영·보고, 스킬 5개(/점검 /결정반영 /주간 /주간보고 /현황)." },
+  { t:"안전장치 — 권한과 설정 파일", s:"settings.json · 규칙 JSON",
+    b:`<ul><li><code>.claude/settings.json</code>의 <code>deny</code>로 원본·장부 직접 수정, 정답지 읽기를 막는다</li>
+    <li>장부는 도구 함수 하나로만 고쳐서 변경 이력이 반드시 남게</li>
+    <li>삭제는 실제로 지우지 않고 상태를 '삭제'로 + 변경이력, 동시 저장은 잠금(LockService)</li>
+    <li>자주 바뀌는 기준은 코드 밖 설정 파일(JSON)로</li></ul>`,
+    m:"가림 도구의 규칙을 exe 옆 가림규칙.json에 두어, 계좌번호 오탐을 JSON 수정만으로 고쳤다." },
+  { t:"도구 고르기 — HTML vs Python, 웹앱 vs 앱", s:"Pages · Apps Script · Supabase · Streamlit · Vercel",
+    b:`<ul><li>정적 페이지(HTML 한 장) → <b>GitHub Pages</b></li>
+    <li>구글 시트를 DB로 → <b>Apps Script 웹앱</b> (CORS를 피하려고 POST + text/plain) · 본격 DB → <b>Supabase</b></li>
+    <li>파이썬 화면 → <b>Streamlit Community Cloud</b> · 파이썬 서버(Flask·FastAPI) → <b>Vercel</b></li>
+    <li>동료 PC에 설치 없이 → <b>PyInstaller exe</b> · 환경은 프로젝트마다 <code>.venv</code> (전역 pip install 금지)</li>
+    <li>보안 한계도 문서에: 웹앱 주소를 알면 누구나 읽고 쓸 수 있음, 페이지에 넣은 비밀번호는 보안이 아님</li></ul>`,
+    m:"이틀 동안 Pages(대시보드·포트폴리오), Apps Script(예산), Vercel(회의록·법령검색), exe(가림 도구)를 모두 써 봤다." },
+  { t:"GitHub에 안전하게 올리기", s:"gitignore · 비밀값 검사 · 비공개 기본",
+    b:`<ul><li>git·gh 설치 확인 → <code>git config user.name/email</code> 확인 → <code>gh auth status</code></li>
+    <li>로그인(<code>gh auth login</code>)은 AI가 아니라 <b>내가 직접</b></li>
+    <li>올리기 전에 <code>.gitignore</code>, <code>.env</code>·API 키(<code>AIza</code>, <code>sk-</code>)·비밀번호가 든 파일이 없는지 검사</li>
+    <li>저장소 이름·공개 여부는 물어보고 정하기 (기본은 비공개)</li></ul>`,
+    m:"7개 결과물을 모두 GitHub·배포 링크로 공개하고 이 포트폴리오에 모았다. 공용 PC에서는 커밋 작성자가 내 계정인지도 확인했다." },
 ];
 
 const QUIZ = [
-  {topic:"문서", q:"AI와 프로젝트를 시작할 때 가장 먼저 해야 할 일은?", o:["바로 코드를 만들게 한다","요구사항(prd)과 계획(plan)을 쓰고 사람이 확인한다","완성된 exe부터 만든다","정답지를 프로그램에 넣는다"], a:1, e:"문서로 목표와 완료 기준을 먼저 맞추고, plan을 확인받은 뒤 구현합니다."},
-  {topic:"문서", q:"status.md의 역할로 가장 알맞은 것은?", o:["프로그램 소스 코드","다음 세션도 이어서 일할 수 있게 진행 상황·결정·남은 일을 기록","가상 데이터를 저장","API 키를 보관"], a:1, e:"세션이 바뀌어도 '어디까지 했고 무엇을 정했는지' 알 수 있게 단계마다 갱신합니다."},
-  {topic:"CLAUDE.md", q:"CLAUDE.md에 넣기 가장 좋은 문장은?", o:["알아서 잘 해 줘","원본 폴더(입력/)는 읽기만 한다. 고치거나 지우지 않는다","가능하면 빠르게","좋은 코드를 써라"], a:1, e:"규칙은 구체적이고 지켰는지 확인할 수 있어야 합니다."},
-  {topic:"데이터", q:"정답지를 프로젝트 폴더 밖에 두는 이유는?", o:["용량을 줄이려고","AI가 정답을 보고 결과를 맞추는 것을 막아 시험을 믿을 수 있게","폴더가 예뻐 보여서","GitHub에 올리기 쉬워서"], a:1, e:"정답을 볼 수 있으면 시험이 의미가 없어집니다. 시험 코드만 정답을 읽게 합니다."},
-  {topic:"데이터", q:"개발·시험에 사용할 데이터로 알맞은 것은?", o:["실제 직원 연락처","실제 고객 클레임 원본","규칙에 맞게 만든 가상 데이터","인터넷에서 모은 개인정보"], a:2, e:"실제 개인정보·업무 자료 대신 가상 데이터로 개발하고 시험합니다."},
-  {topic:"스킬", q:"매주 같은 순서로 하는 '주간보고' 업무를 자동화하려면?", o:["매번 긴 지시문을 새로 쓴다","/주간보고 같은 스킬로 절차를 저장해 둔다","CLAUDE.md를 지운다","정답지를 수정한다"], a:1, e:"반복 업무는 .claude/skills에 절차를 적어 명령 하나로 실행합니다."},
-  {topic:"에이전트", q:"서브에이전트를 '점검 담당'과 '보고 담당'으로 나누는 장점은?", o:["역할이 좁아 실수가 줄고 결과를 검토하기 쉽다","무조건 더 빠르다","사람이 확인할 필요가 없어진다","권한 설정이 필요 없다"], a:0, e:"역할과 도구를 좁히면 각 단계 결과를 사람이 확인하기 쉬워집니다."},
-  {topic:"사람 결정", q:"점검 에이전트가 '반복 고장 의심'을 발견했을 때 올바른 행동은?", o:["스스로 상태를 확정하고 장부를 고친다","협력사에 바로 메일을 보낸다","점검표와 번호 매긴 질문을 내고 사람의 결정을 기다린다","무시한다"], a:2, e:"책임이 따르는 결정은 사람이 합니다. AI는 근거와 질문을 내고 멈춥니다."},
-  {topic:"사람 결정", q:"사람이 아무 말도 하지 않은 건의 상태는?", o:["점검완료","미확인","제외","AI가 추측해서 채운다"], a:1, e:"말하지 않은 것을 AI가 짐작해 채우지 않고 '미확인'으로 둡니다."},
-  {topic:"권한", q:"settings.json의 deny에 넣기 알맞은 것은?", o:["도구 스크립트 실행","출력 폴더에 쓰기","원본·장부 폴더 직접 수정, 정답지 읽기","status.md 읽기"], a:2, e:"되돌리기 어렵거나 시험을 망치는 행동을 deny로 막습니다."},
-  {topic:"설정 파일", q:"가림 규칙을 코드가 아닌 JSON 파일로 둔 이유는?", o:["exe 크기를 키우려고","규칙을 고쳐도 프로그램을 다시 만들 필요 없이 바로 적용하려고","JSON이 더 빨라서","보안을 없애려고"], a:1, e:"현장에서 메모장으로 규칙을 고치면 바로 적용됩니다."},
-  {topic:"검증", q:"계좌번호 규칙이 주문번호(2026-1214-1512)까지 가렸다. 이런 문제를 무엇이라 하고 어떻게 고칠까?", o:["누락 — 규칙을 지운다","오탐 — 규칙의 모양을 좁힌다(예: 3-2-6 자리)","정상 — 그대로 둔다","오류 — 프로그램을 다시 설치한다"], a:1, e:"아닌 것을 잡는 것이 오탐입니다. 패턴을 좁히고 시험으로 다시 확인합니다."},
-  {topic:"검증", q:"'완료'라고 말할 수 있는 근거로 가장 알맞은 것은?", o:["코드를 다 썼다","AI가 잘 됐다고 말했다","자동 시험·정답 대조·화면 확인을 통과했다","오류 메시지를 숨겼다"], a:2, e:"확인한 결과로 완료를 판단합니다."},
-  {topic:"배포", q:"서버(파이썬 Flask)가 필요한 회의록 웹앱을 공개할 곳으로 알맞은 것은?", o:["GitHub Pages","Vercel","이메일 첨부","USB"], a:1, e:"GitHub Pages는 정적 페이지용이고, 서버 코드는 Vercel 같은 곳에 배포합니다."},
-  {topic:"배포", q:"웹앱에 쓰는 AI API 키는 어떻게 다뤄야 할까?", o:["index.html에 적어 GitHub에 올린다","README에 적는다","저장소에 올리지 않고 화면 입력이나 환경변수로 쓴다","채팅으로 공유한다"], a:2, e:"키는 공개 저장소에 올리면 바로 노출됩니다."},
-  {topic:"배포", q:"동료가 파이썬 없이 쓰게 하려면 가림 도구를 어떻게 나눠 줄까?", o:["src 폴더만 보낸다","PyInstaller로 exe를 만들고 규칙 폴더와 함께 zip으로 Release에 올린다","가상환경(.venv)을 통째로 보낸다","정답 폴더를 보낸다"], a:1, e:"exe와 exe 옆 규칙 폴더를 함께 배포합니다."},
+  {topic:"시작", q:"교육에서 새 프로젝트를 시작할 때 쓴 첫 요청은?", o:["전체 코드를 한 번에 만들어줘","코드는 아직 만들지 말고 prd·plan·status·CLAUDE.md부터 만들어줘","배포부터 해줘","정답지를 먼저 읽어줘"], a:1, e:"문서로 목표·단계·규칙을 먼저 맞춘 뒤 구현합니다."},
+  {topic:"시작", q:"시작 프롬프트에서 [이상값] 칸에 적은 원칙은?", o:["이상값은 자동으로 평균값으로 고친다","이상값은 조용히 지운다","숨기지도 고치지도 말고 '데이터 확인 필요'로 눈에 띄게 표시","AI가 판단해 알아서 처리"], a:2, e:"이상값을 몰래 고치면 원인을 찾을 수 없습니다. 표시해서 사람이 확인합니다."},
+  {topic:"구현", q:"구현 프롬프트의 핵심 규칙으로 맞는 것은?", o:["모든 단계를 한 번에 끝내기","한 단계 만들고 직접 확인 → status 기록 → 멈춰서 보고, '다음'이라고 하면 진행","확인은 생략하고 속도 우선","status.md는 마지막에 한 번만"], a:1, e:"멈추는 지점이 있어야 사람이 단계마다 결과를 확인할 수 있습니다."},
+  {topic:"규칙서", q:"CLAUDE.md에 '@AGENTS.md' 한 줄만 두는 이유는?", o:["파일 크기를 줄이려고","규칙을 AGENTS.md 한 곳에 두고 여러 AI 도구가 함께 쓰게 하려고","CLAUDE.md를 비활성화하려고","GitHub가 요구해서"], a:1, e:"규칙 원본을 하나로 관리하고 CLAUDE.md는 그 파일을 불러오게 합니다."},
+  {topic:"데이터", q:"공개 저장소에 올릴 수 있는 것은?", o:["회사 실제 데이터","가상 데이터로 만든 결과","API 키가 든 .env","고객 영수증 사진"], a:1, e:"공개 저장소에는 가상 데이터 결과만, 원본 데이터 폴더는 .gitignore로 뺍니다."},
+  {topic:"데이터", q:"비전모델 실습에서 임계값(threshold)은 어떤 데이터로 정해야 할까?", o:["시험 데이터","검증 데이터","전체 데이터","정답 마스크"], a:1, e:"시험 데이터는 마지막 평가에만 씁니다. 시험 데이터로 튜닝하면 점수가 부풀려집니다."},
+  {topic:"데이터", q:"같은 부품 그룹을 학습·검증·시험에 겹치지 않게 나누는 이유는?", o:["학습 속도를 높이려고","비슷한 사진이 양쪽에 있으면 실력보다 점수가 높게 나오기 때문(데이터 누수)","파일 수를 맞추려고","GPU를 아끼려고"], a:1, e:"데이터 누수를 막아야 처음 보는 부품에서의 실제 성능을 알 수 있습니다."},
+  {topic:"정직", q:"회의 메모에 담당자와 기한이 없을 때 회의록에는?", o:["AI가 적당한 사람을 넣는다","'확인 필요'로 남긴다","그 줄을 지운다","팀장 이름을 넣는다"], a:1, e:"메모에 없는 내용은 지어내지 않고 '확인 필요'로 둡니다."},
+  {topic:"정직", q:"대시보드의 수치는 누가 계산해야 할까?", o:["AI가 눈으로 보고 추정","파이썬 코드가 계산한 값만","사람이 암산","인터넷 검색"], a:1, e:"수치는 파이썬 계산값만 쓰고, 검산 프롬프트로 원본 행과 계산 과정을 확인합니다."},
+  {topic:"검증", q:"카메라나 실제 API 호출을 시험하지 못했다면 status.md에는?", o:["완료라고 쓴다","아무것도 안 쓴다","'미확인'으로 기록한다","성공 예상이라고 쓴다"], a:2, e:"'실행된다'를 '맞다'로 보고하지 않습니다. 확인 못한 것은 미확인."},
+  {topic:"검증", q:"'미검'의 뜻은?", o:["정상을 불량으로 잡음","불량을 정상으로 놓침","검사를 안 함","두 번 검사함"], a:1, e:"미검=불량을 놓침, 과검=정상을 불량으로 잡음. 둘을 구분해 평가합니다."},
+  {topic:"검증", q:"모델이 낸 점수 0.87을 화면에 어떻게 표시할까?", o:["불량 확률 87%","정확도 87%","불량 점수 0.87 (확률·정확도라고 부르지 않음)","합격"], a:2, e:"보정되지 않은 모델 점수를 실제 확률이나 정확도라고 표시하지 않습니다."},
+  {topic:"API 키", q:"Gemini API 키를 다루는 올바른 방법은?", o:["채팅창에 붙여 넣어 AI에게 맡긴다","config 파일에 적어 커밋한다","사용자가 화면에서 입력하고, 요청 한 번에만 쓰고 어디에도 남기지 않는다","localStorage에 저장한다"], a:2, e:"키는 파일·로그·쿠키·브라우저 저장소·커밋 어디에도 남기지 않습니다."},
+  {topic:"API 키", q:"회의 메모에 전화번호·주민번호 형태가 있으면?", o:["그대로 AI에 보낸다","보내지 않고 화면에 알린다","AI에게 지워 달라고 보낸다","무시한다"], a:1, e:"개인정보가 외부 AI로 나가기 전에 막고 사용자에게 알립니다."},
+  {topic:"API 키", q:"회사에서 같은 앱을 쓸 때의 원칙은?", o:["개인 Gemini 키로 회사 자료를 보낸다","외부 클라우드에 회사 데이터를 올린다","회사 서버와 회사 승인 도구로 운영한다","공개 저장소에 회사 코드를 올린다"], a:2, e:"교육용 앱은 가상 데이터용. 회사 자료는 회사 승인 환경에서만."},
+  {topic:"AI 결과", q:"AI 응답을 안정적으로 받기 위해 쓴 방법은?", o:["자유 문장으로 받는다","JSON 스키마로 형식을 강제하고 맞지 않으면 실패 처리","여러 번 물어 다수결","응답을 무시"], a:1, e:"형식을 강제하면 프로그램이 결과를 안전하게 다룰 수 있습니다."},
+  {topic:"AI 결과", q:"API 키 없이 만든 '연습 초안'은 어떻게 다뤄야 할까?", o:["AI 생성 초안이라고 표시","AI 결과와 명확히 구분해 '연습 초안'으로 표시","숨긴다","API 실패 시 대신 내보낸다"], a:1, e:"연습 초안을 AI 결과처럼 내보내지 않습니다."},
+  {topic:"사람 결정", q:"영수증 앱에서 비용 구분(식대·교통비 등)은 누가 정할까?", o:["Gemini가 확정","OCR이 확정","Gemini는 제안만, 사람이 선택","랜덤"], a:2, e:"AI는 제안, 확정은 사람. 값을 고치면 '검토 완료'도 해제됩니다."},
+  {topic:"안전장치", q:"예산관리에서 '삭제'를 구현한 방법은?", o:["행을 실제로 지운다","상태를 '삭제'로 바꾸고 변경이력에 남긴다","시트를 새로 만든다","AI에게 맡긴다"], a:1, e:"되돌릴 수 있게 실제로 지우지 않고(soft delete) 이력을 남깁니다."},
+  {topic:"도구", q:"구글 시트를 DB로 쓰는 페이지에서 시트 읽기·쓰기를 맡은 것은?", o:["Streamlit","Apps Script 웹앱","PyInstaller","Supabase CLI"], a:1, e:"화면은 GitHub Pages, 데이터 읽기·쓰기는 Apps Script 웹앱이 맡았습니다."},
+  {topic:"도구", q:"파이썬 Flask 서버가 필요한 회의록 웹앱을 올린 곳은?", o:["GitHub Pages","Vercel","이메일","USB"], a:1, e:"Pages는 정적 페이지 전용. 서버 코드는 Vercel(또는 Streamlit Cloud)에."},
+  {topic:"도구", q:"Apps Script 웹앱을 '모든 사용자'로 배포했을 때의 보안 한계는?", o:["완벽히 안전하다","웹앱 주소를 알면 누구나 읽고 쓸 수 있다 → 가상 데이터만","비밀번호를 페이지에 넣으면 안전","구글이 자동으로 막아 준다"], a:1, e:"한계를 문서에 적고 가상 데이터만 씁니다. 페이지 속 비밀번호는 보안이 아닙니다."},
+  {topic:"GitHub", q:"GitHub에 올리기 전 꼭 확인할 것은?", o:["파일 이름이 영어인지","`.gitignore`와 .env·API 키(AIza, sk-)·비밀번호가 든 파일이 없는지","커밋 메시지 길이","폴더 색깔"], a:1, e:"비밀값이 한 번 공개되면 지워도 남을 수 있습니다."},
+  {topic:"GitHub", q:"gh auth login(로그인)은 누가 할까?", o:["AI가 비밀번호를 받아 대신","내가 직접 터미널에서","팀장이","안 해도 된다"], a:1, e:"로그인·권한 승인처럼 계정이 걸린 일은 사람이 직접 합니다."},
 ];
 
 /* ---------- 탭 ---------- */
@@ -226,10 +290,10 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));
   scrollTo({top:document.querySelector('.hero').offsetHeight,behavior:'smooth'});
 }));
-if(location.hash==='#quiz') document.querySelector('[data-tab=quiz]').click();
+if(['#quiz','#prompts'].includes(location.hash)) document.querySelector(`[data-tab=${location.hash.slice(1)}]`).click();
 
 /* ---------- 핵심 정리 ---------- */
-const KEY='learn-done-v1';
+const KEY='learn-done-v2';
 let done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
 const box=document.getElementById('lessons');
 LESSONS.forEach((l,i)=>{
@@ -248,6 +312,59 @@ function prog(){
   document.getElementById('ptext').textContent=`복습 ${done.size} / ${LESSONS.length}`+(done.size===LESSONS.length?' · 모두 완료! 퀴즈에 도전해 보세요 🎉':'');
 }
 prog();
+
+
+/* ---------- 프롬프트 모음 ---------- */
+const PROMPTS=[
+ {t:"① 시작 — 문서부터",s:"새 프로젝트 첫 요청",p:`[프로젝트 이름]을 시작하려고 해. 코드는 아직 만들지 말고 prd.md, plan.md, status.md, CLAUDE.md 부터 만들어줘.
+
+[무엇] [만들 것 한 줄]
+[입력] [파일 이름·시트 이름]
+[실행] [실행 명령과 결과 파일]
+[화면] [보여 줄 카드·표·그래프]
+[이상값] 말이 안 되는 값은 숨기지도 고치지도 말고 '데이터 확인 필요'로 눈에 띄게 표시
+[제약] [서버·DB·API 키·외부 링크 사용 여부, 공개 범위]
+
+CLAUDE.md 규칙:
+- 작업을 시작하면 prd·plan·status 먼저 읽기, 구현 전에 plan 확인받기, 단계가 끝나면 status 갱신
+- 데이터/ 는 읽기 전용, 수치는 파이썬 계산값만, 모르면 추측하지 말고 묻기
+- 공개 저장소에는 가상 데이터로 만든 결과만, 비밀값은 어떤 파일에도 쓰지 않기
+
+plan.md 단계: [단계1] → [단계2] → ... → 공개.
+먼저 데이터/ 의 파일·시트·열을 표로 보여주고, 그걸 근거로 문서를 써줘.`},
+ {t:"② 구현 — 한 단계씩",s:"plan 확인 후",p:`plan.md의 1단계부터 시작해. 규칙:
+- 한 단계를 만들면 plan에 적은 방법으로 직접 확인하고, 결과를 status.md에 적은 다음 멈춰서 보고해
+- 내가 "다음"이라고 하면 다음 단계로 가
+- 키 입력, 로그인처럼 내가 해야 하는 일이 나오면 무엇을 어디서 할지 알려주고 기다려
+- 확인하지 못한 것은 확인했다고 쓰지 마`},
+ {t:"③ 검산",s:"숫자를 믿기 전에",p:`[화면의 숫자]가 어떻게 나왔는지 원본 행을 표로 보여주고 계산 과정을 풀어줘. 이상값이 '데이터 확인 필요'로 표시됐는지도 확인해줘.`},
+ {t:"④ AI 기능을 넣을 때",s:"키·외부 전송 원칙",p:`- 사용자가 자기 API 키를 화면(비밀번호 칸)에서 입력하고 지울 수 있게 해
+- 키는 그 요청 한 번에만 쓰고 파일·로그·쿠키·URL·브라우저 저장소·오류 문구·커밋 어디에도 남기지 마
+- 나는 채팅창에 키를 붙여 넣지 않는다. 실제 키 확인은 내가 화면에서 직접 한다
+- 응답은 JSON 스키마로 강제하고, 맞지 않으면 실패로 처리해
+- 입력에 없는 내용은 지어내지 말고 '확인 필요'
+- 키 없이 도는 '연습 모드'를 만들고, AI 결과와 화면에서 구분해 표시해
+- 실제로 호출해 보지 못했으면 status.md에 '미확인'으로 적어`},
+ {t:"⑤ GitHub에 올리기",s:"안전하게 공개",p:`이 프로젝트를 GitHub에 올릴 준비를 해줘. 한 단계씩 하고 결과를 알려줘.
+1. git과 gh가 설치돼 있는지 확인해
+2. git config user.name / user.email이 설정됐는지 확인하고, 없으면 나에게 물어봐
+3. gh auth status로 로그인 상태를 확인해. 안 돼 있으면 직접 하지 말고 내가 gh auth login을 입력하도록 순서를 알려줘
+4. 올리기 전에 .gitignore를 만들고 .env, API 키(AIza, sk-), 비밀번호가 들어간 파일이 없는지 확인해서 보고해
+5. 저장소 이름과 공개/비공개를 나에게 물어본 뒤(기본은 비공개) 만들고 push해
+6. 마지막에 저장소 주소와 올라간 파일 목록을 보여줘`},
+ {t:"⑥ 복습 — 집에서 다시 해 보기",s:"개인 노트북",p:`[GitHub 저장소 링크] 이 저장소를 내 폴더로 가져와줘.
+가져온 뒤 prd.md, plan.md, status.md를 읽고 이 프로젝트가 무엇을 하는지, 어디까지 진행됐는지 정리해줘.
+.venv 가상환경을 만들고 실행 방법을 Windows 기준으로 알려줘.`},
+];
+const plist=document.getElementById('plist'), toast=document.getElementById('toast'); let tt;
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1500)}
+PROMPTS.forEach(x=>{
+  const d=document.createElement('div'); d.className='prompt';
+  d.innerHTML=`<div class="prompt-head"><div><b>${x.t}</b><small>${x.s}</small></div><button class="copy">📋 복사</button></div><pre></pre>`;
+  d.querySelector('pre').textContent=x.p;
+  d.querySelector('.copy').addEventListener('click',()=>{(navigator.clipboard?navigator.clipboard.writeText(x.p):Promise.reject()).then(()=>showToast('복사했어요')).catch(()=>showToast('복사가 안 되면 직접 선택해 주세요'))});
+  plist.appendChild(d);
+});
 
 /* ---------- 퀴즈 ---------- */
 const card=document.getElementById('qcard');
