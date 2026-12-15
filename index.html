@@ -162,6 +162,11 @@
   .qbtn .ripple,.proj .ripple{background:rgba(249,115,22,.25)}
   @keyframes rip{to{transform:scale(4);opacity:0}}
 
+  /* tools */
+  .ptool .proj-top{background:linear-gradient(135deg,#475569,#1e293b 60%,#0f766e)}
+  .ptool .proj-top .num{font-size:44px}
+  .tool-note{margin-top:16px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+  .tool-note a{color:var(--accent-2);font-weight:600}
   /* learn */
   .learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .learn-card{display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
@@ -230,6 +235,7 @@
       <a href="#duties">담당 업무</a>
       <a href="#career">경력</a>
       <a href="#projects">프로젝트</a>
+      <a href="#tools">활용 도구</a>
       <a href="#learn">배움 노트</a>
     </div>
   </div>
@@ -452,6 +458,27 @@
       <button class="qbtn" data-go="https://github.com/zugracefug1/PrivacyMask" aria-label="개인정보 가림 도구로 이동">7</button>
       <button class="qbtn" data-go="https://github.com/zugracefug1/FinalProject/releases/tag/v1.0" aria-label="전기 보수반 작업일지 자동정리로 이동">8</button>
     </div>
+  </section>
+
+  <!-- 업무 활용 도구 (직접 만든 것이 아닌, 외부 공개 프로그램) -->
+  <section class="block" id="tools">
+    <div class="sec-head reveal">
+      <div class="sec-label">Tools</div>
+      <h2>업무 활용 도구</h2>
+      <p>직접 만든 프로젝트는 아니지만 정비 업무에 쓰려고 고른 공개 프로그램입니다. 원작자 배포본을 그대로 옮겨 두었습니다.</p>
+    </div>
+    <div class="proj-grid">
+      <a href="https://github.com/zugracefug1/DocufinderLite/releases/latest" target="_blank" rel="noopener" class="proj ptool reveal">
+        <div class="proj-top"><span class="date">외부 도구</span><span class="kind">Windows App</span><span class="num">Lite</span></div>
+        <div class="proj-body">
+          <h3>Anything (Docufinder) Lite</h3>
+          <p>PC·공유폴더의 한글(HWP·HWPX)·PDF·오피스 문서를 파일명이 아니라 본문 내용으로 찾습니다. 예전 고장보고서 찾기용. 네트워크·AI 기능을 뺀 사내망 전용 빌드라 문서가 밖으로 나가지 않습니다(스캔 문서 OCR은 미포함).</p>
+          <div class="techs"><span class="tech">오프라인</span><span class="tech">HWP 검색</span><span class="tech">원작: chrisryugj</span></div>
+          <div class="proj-go">내려받기 <span class="arrow">↗</span></div>
+        </div>
+      </a>
+    </div>
+    <p class="tool-note reveal">원작자: chrisryugj · 원본 저장소 <a href="https://github.com/chrisryugj/Docufinder" target="_blank" rel="noopener">github.com/chrisryugj/Docufinder</a> · 라이선스: Business Source License 1.1 (비업무용 무료, 업무·상업적 사용은 원작자에게 별도 라이선스 필요). 서명되지 않은 설치본이라 설치 전 Release에 적힌 SHA256 값을 확인하고, 회사 PC에는 정보보안팀 승인 후 설치하세요.</p>
   </section>
 
   <!-- 배움 노트 -->
