@@ -130,7 +130,14 @@
   .proj-top .kind{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px)}
   .p1 .proj-top{background:linear-gradient(135deg,#334155,#1e293b)}
   .p2 .proj-top{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
-  .p3 .proj-top{background:linear-gradient(135deg,#fb923c,#ea580c 55%,#9a3412)}
+  .p3 .proj-top{background:linear-gradient(135deg,#16a34a,#14532d)}
+  .p4 .proj-top{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+  .p5 .proj-top{background:linear-gradient(135deg,#dc2626,#7f1d1d)}
+  .p6 .proj-top{background:linear-gradient(135deg,#0891b2,#164e63)}
+  .p7 .proj-top{background:linear-gradient(135deg,#fb923c,#ea580c 55%,#9a3412)}
+  .proj-top .date{position:absolute;top:16px;left:16px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.22)}
+  .techs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tech{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--steel-2)}
   .proj-top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/22px 22px}
   .proj-body{padding:22px;display:flex;flex-direction:column;flex:1}
   .proj-body h3{font-size:18px;letter-spacing:-.02em}
@@ -144,7 +151,7 @@
   /* quick buttons 1 2 3 */
   .quick{display:flex;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap;justify-content:center}
   .quick span{font-size:14px;color:var(--ink-2);font-weight:600}
-  .qbtn{width:56px;height:56px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:22px;font-weight:800;color:var(--steel);
+  .qbtn{width:52px;height:52px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:22px;font-weight:800;color:var(--steel);
         cursor:pointer;transition:transform .06s,border-color .12s,background .12s,color .12s;position:relative;overflow:hidden}
   .qbtn:hover{border-color:var(--accent);color:var(--accent-2)}
   .qbtn:active{transform:scale(.9);background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -177,7 +184,7 @@
     .hero .wrap{grid-template-columns:1fr;padding-top:64px;padding-bottom:88px}
     .about-grid{grid-template-columns:1fr}
     .duty-grid,.proj-grid{grid-template-columns:1fr 1fr}
-    .proj-grid .final{grid-column:1/-1}
+    .proj-grid .p7{grid-column:1/-1}
   }
   @media (max-width:720px){
     .wrap{padding:0 18px}
@@ -267,7 +274,7 @@
         <p>현장의 목소리를 빠르게 듣고, 반복되는 업무는 <strong>디지털 도구로 더 쉽게</strong> 만드는 데 관심이 많습니다. 아래 프로젝트들은 그 고민을 바이브코딩으로 직접 구현해 본 결과물입니다.</p>
         <div class="tags">
           <span class="tag">전기설비 보전</span><span class="tag">인력·일정 관리</span><span class="tag">안전관리</span>
-          <span class="tag">설비 이력 관리</span><span class="tag">업무 디지털화</span><span class="tag">바이브코딩</span>
+          <span class="tag">설비 이력 관리</span><span class="tag">업무 디지털화</span><span class="tag">바이브코딩</span><span class="tag">AI 에이전트</span><span class="tag">업무 자동화</span>
         </div>
       </div>
       <div class="card reveal">
@@ -322,7 +329,7 @@
         <div class="card tl-card">
           <div class="tl-top"><h3>제강공장 전기설비 보전 담당자</h3><span class="period">20XX – 현재</span></div>
           <div class="org">현대제철 · 제강공장</div>
-          <p>전기설비 유지보수 직원들의 업무·일정·안전 관리 총괄. 현장 업무 효율화를 위한 디지털 도구 도입 추진.</p>
+          <p>전기설비 유지보수 직원들의 업무·일정·안전 관리 총괄. 현장 업무 효율화를 위한 디지털 도구 도입 추진. 2026.12 바이브코딩으로 웹앱·대시보드·AI 에이전트·Windows 도구 7종 제작·공개.</p>
         </div>
       </div>
       <div class="tl-item reveal">
@@ -347,41 +354,83 @@
     <div class="sec-head reveal">
       <div class="sec-label">Projects</div>
       <h2>바이브코딩 프로젝트</h2>
-      <p>현장 업무를 더 쉽게 만들기 위해 직접 만든 결과물입니다. 카드나 아래 번호 버튼을 눌러 이동하세요.</p>
+      <p>2026년 12월 14~15일, 이틀 동안 현장 업무를 더 쉽게 만들기 위해 직접 만든 결과물 7개입니다. 모두 가상 데이터로 만들고 시험했습니다. 카드나 번호 버튼을 눌러 이동하세요.</p>
     </div>
     <div class="proj-grid">
-      <a href="1.html" class="proj p1 reveal" data-go="1.html">
-        <div class="proj-top"><span class="kind">Vibe Coding</span><span class="num">01</span></div>
+      <a href="1.html" class="proj p1 reveal">
+        <div class="proj-top"><span class="date">12/14</span><span class="kind">Web App</span><span class="num">01</span></div>
         <div class="proj-body">
-          <h3>바이브코딩 결과물 1</h3>
-          <p>첫 번째 바이브코딩 실습 결과물입니다. (설명 수정 예정)</p>
-          <div class="proj-go">결과물 보기 <span class="arrow">→</span></div>
+          <h3>전기 공학용 계산기</h3>
+          <p>공학용 계산기 + 모터 결선(Y·Δ 상전압·전류, 정격전류·Y-Δ 기동 비교) + 권선저항 불평형률 판정을 탭 하나로.</p>
+          <div class="techs"><span class="tech">HTML</span><span class="tech">JS</span></div>
+          <div class="proj-go">계산기 열기 <span class="arrow">→</span></div>
         </div>
       </a>
-      <a href="2.html" class="proj p2 reveal" data-go="2.html">
-        <div class="proj-top"><span class="kind">Vibe Coding</span><span class="num">02</span></div>
+      <a href="https://zugracefug1.github.io/FirstProj/" target="_blank" rel="noopener" class="proj p2 reveal">
+        <div class="proj-top"><span class="date">12/14</span><span class="kind">Dashboard</span><span class="num">02</span></div>
         <div class="proj-body">
-          <h3>바이브코딩 결과물 2</h3>
-          <p>두 번째 바이브코딩 실습 결과물입니다. (설명 수정 예정)</p>
-          <div class="proj-go">결과물 보기 <span class="arrow">→</span></div>
+          <h3>생산·품질 하루 현황 대시보드</h3>
+          <p>엑셀 실적을 읽어 날짜별 생산·품질·비가동을 한 화면에. 이상값은 합계에서 빼고 표시, 24일×19항목 검산 일치.</p>
+          <div class="techs"><span class="tech">Python</span><span class="tech">GitHub Pages</span></div>
+          <div class="proj-go">대시보드 보기 <span class="arrow">↗</span></div>
         </div>
       </a>
-      <a href="3.html" class="proj p3 final reveal" data-go="3.html">
-        <span class="badge-final">FINAL</span>
-        <div class="proj-top"><span class="kind">Final Project</span><span class="num">03</span></div>
+      <a href="https://zugracefug1.github.io/TeamBudget/" target="_blank" rel="noopener" class="proj p3 reveal">
+        <div class="proj-top"><span class="date">12/14</span><span class="kind">Web App</span><span class="num">03</span></div>
         <div class="proj-body">
-          <h3>최종 프로젝트</h3>
-          <p>제강공장 전기설비 보전 업무에 바로 쓸 수 있는 최종 프로젝트입니다. (설명 수정 예정)</p>
-          <div class="proj-go">프로젝트 보기 <span class="arrow">→</span></div>
+          <h3>팀 예산관리</h3>
+          <p>구글 시트를 DB로, Apps Script 웹앱으로 예산 입력·초과 경고·경영분석 탭까지. 로그인 포함, 자동 시험 95건 통과.</p>
+          <div class="techs"><span class="tech">Apps Script</span><span class="tech">Google Sheets</span></div>
+          <div class="proj-go">예산관리 열기 <span class="arrow">↗</span></div>
+        </div>
+      </a>
+      <a href="https://meetingproj.vercel.app" target="_blank" rel="noopener" class="proj p4 reveal">
+        <div class="proj-top"><span class="date">12/15</span><span class="kind">AI Web App</span><span class="num">04</span></div>
+        <div class="proj-body">
+          <h3>회의메모 → 회의록</h3>
+          <p>대충 적은 회의 메모를 결정사항·할 일이 정리된 회의록으로 바꾸고 메일로 공유. Vercel 배포.</p>
+          <div class="techs"><span class="tech">Flask</span><span class="tech">Gemini</span><span class="tech">Vercel</span></div>
+          <div class="proj-go">회의록 만들기 <span class="arrow">↗</span></div>
+        </div>
+      </a>
+      <a href="https://safetyrule.vercel.app" target="_blank" rel="noopener" class="proj p5 reveal">
+        <div class="proj-top"><span class="date">12/15</span><span class="kind">Search</span><span class="num">05</span></div>
+        <div class="proj-body">
+          <h3>전기설비 안전 법령 검색</h3>
+          <p>산안법·안전보건기준규칙·중대재해처벌법·KOSHA Guide에서 전기작업과 협력사 관리에 필요한 내용을 검색.</p>
+          <div class="techs"><span class="tech">HTML</span><span class="tech">JS</span><span class="tech">Vercel</span></div>
+          <div class="proj-go">법령 검색하기 <span class="arrow">↗</span></div>
+        </div>
+      </a>
+      <a href="https://github.com/zugracefug1/Workhistory" target="_blank" rel="noopener" class="proj p6 reveal">
+        <div class="proj-top"><span class="date">12/15</span><span class="kind">AI Agent</span><span class="num">06</span></div>
+        <div class="proj-body">
+          <h3>정비내용 취합 에이전트</h3>
+          <p>상주·주간·야간 3그룹 정비내역 엑셀을 취합·점검하고, 사람이 결정한 뒤 일일·주간 보고서(HWPX)까지. 통합시험 139건 통과.</p>
+          <div class="techs"><span class="tech">Claude Code</span><span class="tech">Python</span><span class="tech">HWPX</span></div>
+          <div class="proj-go">GitHub 보기 <span class="arrow">↗</span></div>
+        </div>
+      </a>
+      <a href="https://github.com/zugracefug1/PrivacyMask" target="_blank" rel="noopener" class="proj p7 reveal">
+        <div class="proj-top"><span class="date">12/15</span><span class="kind">Windows App</span><span class="num">07</span></div>
+        <div class="proj-body">
+          <h3>개인정보 가림 도구</h3>
+          <p>엑셀·텍스트 속 주민번호·전화·계좌·이름 등을 일부가림/가명/전부가림. 오프라인 exe, 규칙은 JSON으로 수정.</p>
+          <div class="techs"><span class="tech">Python</span><span class="tech">tkinter</span><span class="tech">PyInstaller</span></div>
+          <div class="proj-go">내려받기 <span class="arrow">↗</span></div>
         </div>
       </a>
     </div>
 
     <div class="quick reveal">
       <span>바로가기</span>
-      <button class="qbtn" data-go="1.html" aria-label="바이브코딩 결과물 1로 이동">1</button>
-      <button class="qbtn" data-go="2.html" aria-label="바이브코딩 결과물 2로 이동">2</button>
-      <button class="qbtn" data-go="3.html" aria-label="최종 프로젝트로 이동">3</button>
+      <button class="qbtn" data-go="1.html" aria-label="전기 공학용 계산기로 이동">1</button>
+      <button class="qbtn" data-go="https://zugracefug1.github.io/FirstProj/" aria-label="생산·품질 하루 현황 대시보드로 이동">2</button>
+      <button class="qbtn" data-go="https://zugracefug1.github.io/TeamBudget/" aria-label="팀 예산관리로 이동">3</button>
+      <button class="qbtn" data-go="https://meetingproj.vercel.app" aria-label="회의메모 → 회의록로 이동">4</button>
+      <button class="qbtn" data-go="https://safetyrule.vercel.app" aria-label="전기설비 안전 법령 검색로 이동">5</button>
+      <button class="qbtn" data-go="https://github.com/zugracefug1/Workhistory" aria-label="정비내용 취합 에이전트로 이동">6</button>
+      <button class="qbtn" data-go="https://github.com/zugracefug1/PrivacyMask" aria-label="개인정보 가림 도구로 이동">7</button>
     </div>
   </section>
 
@@ -427,8 +476,8 @@
   // 1·2·3 버튼 이동
   document.querySelectorAll('.qbtn').forEach(b=>{
     b.addEventListener('click', ()=>{
-      showToast(`${b.textContent}번 페이지로 이동합니다…`);
-      setTimeout(()=>location.href = b.dataset.go, 120);
+      showToast(`${b.textContent}번 프로젝트로 이동합니다…`);
+      const u=b.dataset.go; if(/^https?:/.test(u)) window.open(u,'_blank','noopener'); else setTimeout(()=>location.href=u,120);
     });
   });
 
