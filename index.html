@@ -161,6 +161,14 @@
   .qbtn .ripple,.proj .ripple{background:rgba(249,115,22,.25)}
   @keyframes rip{to{transform:scale(4);opacity:0}}
 
+  /* learn */
+  .learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .learn-card{display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+  .learn-card:hover{transform:translateY(-4px);border-color:#fdba74;box-shadow:0 12px 32px rgba(15,23,42,.08)}
+  .learn-card h3{font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+  .learn-card p{color:var(--ink-2);font-size:14.5px;flex:1}
+  .learn-card:hover .arrow{background:var(--accent);color:#fff}
+  @media (max-width:720px){.learn-grid{grid-template-columns:1fr}}
   /* contact */
   .contact{margin:96px 0 0;background:var(--steel);border-radius:24px;padding:48px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
   .contact::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.4),transparent 70%)}
@@ -221,6 +229,7 @@
       <a href="#duties">담당 업무</a>
       <a href="#career">경력</a>
       <a href="#projects">프로젝트</a>
+      <a href="#learn">배움 노트</a>
     </div>
   </div>
 </nav>
@@ -431,6 +440,19 @@
       <button class="qbtn" data-go="https://safetyrule.vercel.app" aria-label="전기설비 안전 법령 검색로 이동">5</button>
       <button class="qbtn" data-go="https://github.com/zugracefug1/Workhistory" aria-label="정비내용 취합 에이전트로 이동">6</button>
       <button class="qbtn" data-go="https://github.com/zugracefug1/PrivacyMask" aria-label="개인정보 가림 도구로 이동">7</button>
+    </div>
+  </section>
+
+  <!-- 배움 노트 -->
+  <section class="block" id="learn">
+    <div class="sec-head reveal">
+      <div class="sec-label">Learning</div>
+      <h2>배움 노트 · 복습 퀴즈</h2>
+      <p>「클로드 AI 에이전트 기반 업무 자동화 심화」 교육에서 배운 것을 10가지로 정리하고, 퀴즈로 스스로 확인합니다.</p>
+    </div>
+    <div class="learn-grid">
+      <a href="learn.html" class="card learn-card reveal"><div class="duty-ico">📘</div><h3>핵심 정리 10가지</h3><p>문서 먼저 · CLAUDE.md · 스킬과 에이전트 · 사람 결정 · 검증 · 배포까지, 내 사례와 함께.</p><span class="proj-go">읽으러 가기 <span class="arrow">→</span></span></a>
+      <a href="learn.html#quiz" class="card learn-card reveal"><div class="duty-ico" style="background:var(--accent)">✏️</div><h3>확인 퀴즈 16문제</h3><p>매번 섞이는 객관식, 바로 나오는 해설, 틀린 문제만 다시 풀기.</p><span class="proj-go">퀴즈 풀기 <span class="arrow">→</span></span></a>
     </div>
   </section>
 
