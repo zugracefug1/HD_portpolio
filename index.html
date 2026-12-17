@@ -1,4 +1,26 @@
 <!DOCTYPE html>
+<!--
+  장영재 포트폴리오 (index.html)   v1.1.0  (2026-12-17)
+  ─────────────────────────────────────────────────────────────
+  [현재 기능]
+  · 상단 메뉴(휴대폰은 ☰ 버튼) · 첫 화면 소개와 명함 카드 · 숫자 요약 4칸
+  · 자기소개 · 담당 업무 · 주요 경력(타임라인)
+  · 바이브코딩 프로젝트 8개(12/14~15) 카드 + 1~8 바로가기 버튼
+  · 업무 활용 도구: Docufinder Lite(외부 공개 프로그램)
+  · 개인 프로젝트 5개: 트레이딩 복습 앱 · 트레이딩 훈련 노트 · 물 마시기 알람 앱 · 가족 일정 공유 · 가계부
+    (비공개 저장소는 링크 없이 "비공개" 표시, 공개 저장소만 GitHub로 이동)
+  · 배움 노트 · 복습 퀴즈(learn.html) 바로가기
+  · 이메일 복사 버튼, 누를 때 물결 효과, 스크롤하면 나타나는 카드
+  [변경 이력]
+  · v1.1.0 (2026-12-17) GitHub 작업 내역 정리 반영
+      - "개인 프로젝트" 섹션과 상단 메뉴 추가 (2026.10~12 개인 저장소 5개)
+      - 팀 예산관리 카드에 담당 부서 알림 메일 기능 반영
+      - 이 헤더(버전·기능·이력) 추가
+  · v1.0.3 (2026-12-15) 업무 활용 도구 섹션 추가: Docufinder Lite
+  · v1.0.2 (2026-12-15) 08 전기 보수반 작업일지 자동정리 추가, 링크를 릴리즈 v1.0으로
+  · v1.0.1 (2026-12-15) 12/14~15 바이브코딩 프로젝트 7개 반영, 배움 노트 연결
+  · v1.0.0 (2026-12-14) 첫 공개
+-->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -167,6 +189,16 @@
   .ptool .proj-top .num{font-size:44px}
   .tool-note{margin-top:16px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
   .tool-note a{color:var(--accent-2);font-weight:600}
+  /* personal (개인 프로젝트) */
+  .s1 .proj-top{background:linear-gradient(135deg,#1e293b,#0f172a 55%,#b45309)}
+  .s2 .proj-top{background:linear-gradient(135deg,#ca8a04,#854d0e)}
+  .s3 .proj-top{background:linear-gradient(135deg,#0ea5e9,#1e3a8a)}
+  .s4 .proj-top{background:linear-gradient(135deg,#db2777,#831843)}
+  .s5 .proj-top{background:linear-gradient(135deg,#059669,#064e3b)}
+  .proj.locked{cursor:default}
+  .proj.locked:hover{transform:none;box-shadow:var(--shadow);border-color:var(--line)}
+  .proj.locked:active{transform:none}
+  .proj-go.lock{color:var(--ink-3)}
   /* learn */
   .learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .learn-card{display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
@@ -198,7 +230,7 @@
     .hero .wrap{grid-template-columns:1fr;padding-top:64px;padding-bottom:88px}
     .about-grid{grid-template-columns:1fr}
     .duty-grid,.proj-grid{grid-template-columns:1fr 1fr}
-    .proj-grid .p7{grid-column:1/-1}
+    .proj-grid .p7,.proj-grid .s5{grid-column:1/-1}
   }
   @media (max-width:720px){
     .wrap{padding:0 18px}
@@ -236,6 +268,7 @@
       <a href="#career">경력</a>
       <a href="#projects">프로젝트</a>
       <a href="#tools">활용 도구</a>
+      <a href="#personal">개인 프로젝트</a>
       <a href="#learn">배움 노트</a>
     </div>
   </div>
@@ -395,7 +428,7 @@
         <div class="proj-top"><span class="date">12/14</span><span class="kind">Web App</span><span class="num">03</span></div>
         <div class="proj-body">
           <h3>팀 예산관리</h3>
-          <p>구글 시트를 DB로, Apps Script 웹앱으로 예산 입력·초과 경고·경영분석 탭까지. 로그인 포함, 자동 시험 95건 통과.</p>
+          <p>구글 시트를 DB로, Apps Script 웹앱으로 예산 입력·초과 경고·경영분석 탭까지. 로그인, 담당 부서 알림 메일(미리보기 후 발송) 포함, 자동 시험 95건 통과.</p>
           <div class="techs"><span class="tech">Apps Script</span><span class="tech">Google Sheets</span></div>
           <div class="proj-go">예산관리 열기 <span class="arrow">↗</span></div>
         </div>
@@ -481,6 +514,62 @@
     <p class="tool-note reveal">원작자: chrisryugj · 원본 저장소 <a href="https://github.com/chrisryugj/Docufinder" target="_blank" rel="noopener">github.com/chrisryugj/Docufinder</a> · 라이선스: Business Source License 1.1 (비업무용 무료, 업무·상업적 사용은 원작자에게 별도 라이선스 필요). 서명되지 않은 설치본이라 설치 전 Release에 적힌 SHA256 값을 확인하고, 회사 PC에는 정보보안팀 승인 후 설치하세요.</p>
   </section>
 
+  <!-- 개인 프로젝트 (업무 외, 2026.10~12) -->
+  <section class="block" id="personal">
+    <div class="sec-head reveal">
+      <div class="sec-label">Personal</div>
+      <h2>개인 프로젝트</h2>
+      <p>업무 밖에서 직접 쓰려고 만든 도구들입니다. 대부분 휴대폰에서 쓰도록 만들었고, 비공개 저장소는 링크 없이 소개만 합니다.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj s1 locked reveal">
+        <div class="proj-top"><span class="date">12/16</span><span class="kind">Web App</span><span class="num">P1</span></div>
+        <div class="proj-body">
+          <h3>트레이딩 복습 앱 (Moodumdum)</h3>
+          <p>지난 실전 매매를 결과를 가린 채 휴대폰에서 틱 단위로 다시 연습. MT5와 같은 1·5·15분 차트, 하루 12개 추천, 연습 기록은 PC 매매 패널과 연동.</p>
+          <div class="techs"><span class="tech">Streamlit</span><span class="tech">JS 차트</span><span class="tech">MT5</span></div>
+          <div class="proj-go lock">비공개 저장소 <span class="arrow">🔒</span></div>
+        </div>
+      </div>
+      <a href="https://github.com/zugracefug1/DumDum_Trading_Study" target="_blank" rel="noopener" class="proj s2 reveal">
+        <div class="proj-top"><span class="date">11/03</span><span class="kind">Web App</span><span class="num">P2</span></div>
+        <div class="proj-body">
+          <h3>트레이딩 훈련 노트</h3>
+          <p>차트에 예상 흐름을 그린 사진을 남기고, 정한 시간에 실제 차트와 비교해 1~5점으로 채점. 백테스트·영상 공부·운동까지 하루 미션 점수로 관리.</p>
+          <div class="techs"><span class="tech">HTML 1개</span><span class="tech">IndexedDB</span><span class="tech">v1.2.1</span></div>
+          <div class="proj-go">GitHub 보기 <span class="arrow">↗</span></div>
+        </div>
+      </a>
+      <div class="proj s3 locked reveal">
+        <div class="proj-top"><span class="date">12/14</span><span class="kind">Android App</span><span class="num">P3</span></div>
+        <div class="proj-body">
+          <h3>물 마시기 알람 앱</h3>
+          <p>앱을 닫거나 화면이 꺼져 있어도 정한 시간에 알림. 마신 양(ml) 기록과 7일 그래프, 백업. 웹앱을 안드로이드 앱으로 바꾸고 APK는 GitHub에서 자동 빌드.</p>
+          <div class="techs"><span class="tech">Capacitor</span><span class="tech">Android</span><span class="tech">GitHub Actions</span></div>
+          <div class="proj-go lock">비공개 저장소 <span class="arrow">🔒</span></div>
+        </div>
+      </div>
+      <div class="proj s4 locked reveal">
+        <div class="proj-top"><span class="date">10/27</span><span class="kind">Web App</span><span class="num">P4</span></div>
+        <div class="proj-body">
+          <h3>가족 일정 공유</h3>
+          <p>로그인 후 구성원을 골라 홈·일정·자료실 탭에서 가족 일정과 파일을 함께 보는 웹앱.</p>
+          <div class="techs"><span class="tech">Streamlit</span><span class="tech">SQLite</span></div>
+          <div class="proj-go lock">비공개 저장소 <span class="arrow">🔒</span></div>
+        </div>
+      </div>
+      <div class="proj s5 locked reveal">
+        <div class="proj-top"><span class="date">10/27</span><span class="kind">Web App</span><span class="num">P5</span></div>
+        <div class="proj-body">
+          <h3>가계부</h3>
+          <p>카드사·은행 엑셀을 올리면 사용처별로 자동 분류하고 항목별 지출과 소비 패턴을 대시보드로. 백업 파일로 이어 쓰기, 자동 시험 포함.</p>
+          <div class="techs"><span class="tech">Streamlit</span><span class="tech">Python</span><span class="tech">Claude API</span></div>
+          <div class="proj-go lock">비공개 저장소 <span class="arrow">🔒</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 배움 노트 -->
   <section class="block" id="learn">
     <div class="sec-head reveal">
@@ -523,7 +612,7 @@
   }
 
   // 리플 효과 (pointerdown → 즉각 반응)
-  document.querySelectorAll('.btn, .qbtn, .proj').forEach(el=>{
+  document.querySelectorAll('.btn, .qbtn, .proj:not(.locked)').forEach(el=>{
     el.addEventListener('pointerdown', e=>{
       const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height);
       const span = document.createElement('span');
